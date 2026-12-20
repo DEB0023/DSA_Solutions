@@ -1,24 +1,13 @@
-
-import java.util.Arrays;
-
 class Solution {
     public boolean containsDuplicate(int[] nums) {
-
-        Arrays.sort(nums);
-
-        int st = 0;
-        int end = 1;
-
-        while (end < nums.length) {
-
-            if (nums[st] == nums[end]) {
+        HashSet<Integer> hs=new HashSet<Integer>();
+        for(int i=0;i<nums.length;i++)
+        {
+            if(!hs.add(nums[i]))
+            {
                 return true;
             }
-
-            st++;
-            end++;
         }
-
         return false;
     }
 }
